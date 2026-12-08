@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Piso - Portal Corporativo BBVA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES OFICIALES DEL MANUAL DE MARCA BBVA (IDÉNTICAS A INDEX.HTML)
+       ========================================================================== */
+    .ct-master-wrap {
+      --bbva-sand: #F7F8F8;
+      --bbva-serene: #85C8FF;
+      --bbva-electric: #001391;
+      --bbva-midnight: #070E46;
+      --bbva-white: #FFFFFF;
+
+      --bbva-gray-100: #E2E5E9;
+      --bbva-gray-200: #C8CDD4;
+      --bbva-gray-300: #B0B7C0;
+      --bbva-gray-600: #4A5262;
+
+      --bbva-accent-yellow: #FFE761;
+      --bbva-accent-aqua: #8CE8EA;
+      --ct-teal-box: #007A87;
+
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--bbva-midnight);
+      background-color: var(--bbva-white);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+    }
+
+    .ct-master-wrap *, 
+    .ct-master-wrap *::before, 
+    .ct-master-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .ct-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍA BBVA (GEORGIA + ARIAL)
+       ========================================================================== */
+    .ct-serif {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--bbva-electric);
+    }
+
+    .ct-serif-large {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 0.96;
+    }
+
+    .ct-lead-paragraph {
+      line-height: 1.35;
+      font-size: 1.03rem;
+      color: var(--bbva-electric);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .ct-hl-cyan {
+      color: var(--ct-teal-box);
+      font-weight: 700;
+    }
+
+    .ct-hl-blue {
+      color: var(--bbva-electric);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       BOTONES PÍLDORA COMPACTOS CON EFECTO SHINE
+       ========================================================================== */
+    .ct-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      padding: 9px 22px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.26s ease, box-shadow 0.26s ease, background-color 0.26s ease;
+      z-index: 1;
+    }
+
+    .ct-btn-royal {
+      background-color: var(--bbva-electric);
+      color: var(--bbva-sand);
+      border: 1px solid var(--bbva-electric);
+      box-shadow: 0 4px 12px rgba(0, 19, 145, 0.2);
+    }
+
+    .ct-btn-royal:hover {
+      background-color: var(--bbva-midnight);
+      color: var(--bbva-white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(7, 14, 70, 0.32);
+    }
+
+    .ct-btn-glow-special {
+      background: linear-gradient(135deg, var(--bbva-electric) 0%, var(--bbva-midnight) 100%);
+      color: var(--bbva-sand) !important;
+      border: 2px solid var(--bbva-accent-aqua);
+      box-shadow: 0 0 16px rgba(140, 232, 234, 0.65), 0 4px 12px rgba(0, 19, 145, 0.3);
+      animation: ct-glow-pulse 2.4s infinite ease-in-out;
+    }
+
+    .ct-btn-glow-special i {
+      color: var(--bbva-accent-yellow);
+    }
+
+    .ct-btn-glow-special:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--bbva-accent-yellow);
+    }
+
+    @keyframes ct-glow-pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(140, 232, 234, 0.5), 0 4px 12px rgba(0, 19, 145, 0.28); }
+      50% { box-shadow: 0 0 24px rgba(133, 200, 255, 0.9), 0 6px 18px rgba(0, 19, 145, 0.45); }
+    }
+
+    .ct-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-25deg);
+      z-index: 2;
+    }
+
+    .ct-btn:hover::before {
+      animation: ct-shine-hover 0.75s ease-in-out;
+    }
+
+    .ct-btn-periodic::before,
+    .ct-btn-glow-special::before {
+      animation: ct-shine-loop 3.2s infinite;
+    }
+
+    @keyframes ct-shine-hover {
+      0% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes ct-shine-loop {
+      0%, 65% { left: -130%; }
+      90%, 100% { left: 160%; }
+    }
+
+    /* ==========================================================================
+       HERO BANNER CORPORATIVO Y BARRA SUPERIOR STICKY
+       ========================================================================== */
+    .ct-hero-banner {
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--bbva-midnight);
+      background-image: 
+        linear-gradient(180deg, rgba(7, 14, 70, 0.58) 0%, rgba(0, 19, 145, 0.52) 100%),
+        url('landmark-bbva-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 4px solid var(--bbva-serene);
+    }
+
+    .ct-hero-title {
+      position: relative;
+      z-index: 2;
+      color: var(--bbva-sand);
+      font-size: clamp(2.8rem, 6vw, 78px);
+      margin: 0;
+      text-shadow: 0 3px 14px rgba(7, 14, 70, 0.45);
+    }
+
+    .ct-top-pillbar {
+      background: rgba(247, 248, 248, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bbva-gray-100);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .ct-top-pillbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .ct-top-pillbar .ct-btn {
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.81rem;
+    }
+
+    /* ==========================================================================
+       SECCIONES BASE Y SISTEMA DE VIDEOS 100% TRANSPARENTES SOBRE BLANCO
+       ========================================================================== */
+    .ct-section-white {
+      padding: 58px 0;
+      background-color: var(--bbva-white);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-section-sand {
+      padding: 54px 0 60px;
+      background-color: var(--bbva-sand);
+      border-top: 2px solid var(--bbva-gray-100);
+      border-bottom: 2px solid var(--bbva-gray-100);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-clean-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .ct-clean-header h2 {
+      font-size: 2.12rem;
+      margin: 0 0 10px;
+    }
+
+    .ct-split-right-video {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .ct-split-left-video {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .ct-transparent-video-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bbva-white);
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .ct-transparent-video {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background-color: var(--bbva-white);
+      mix-blend-mode: multiply;
+      filter: brightness(1.11) contrast(1.09) saturate(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      pointer-events: none;
+    }
+
+    .ct-kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 19, 145, 0.08);
+      color: var(--bbva-electric);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .ct-block-title {
+      font-size: 2.2rem;
+      margin: 0 0 12px;
+    }
+
+    .ct-block-desc {
+      font-size: 0.97rem;
+      color: var(--bbva-midnight);
+      line-height: 1.65;
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+
+    /* ==========================================================================
+       BLOQUE 1: ¿QUÉ ES PLAN PISO? + VISOR 1.PDF + BOTÓN COMPACTO MICROSITIO
+       ========================================================================== */
+    .ct-doc-viewer-card {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-bottom: 4px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(7, 14, 70, 0.06);
+    }
+
+    .ct-doc-frame-wrap {
+      width: 100%;
+      height: 255px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bbva-midnight);
+    }
+
+    .ct-doc-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bbva-white);
+    }
+
+    .ct-doc-viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 6px 2px;
+      font-size: 0.83rem;
+    }
+
+    .ct-doc-viewer-footer span {
+      color: var(--bbva-gray-600);
+      font-weight: 700;
+    }
+
+    .ct-doc-fullscreen-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--bbva-electric);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ct-doc-fullscreen-link:hover {
+      color: var(--ct-teal-box);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       BLOQUE 2: ¿QUÉ SE NECESITA PARA EL ALTA? (SUPER-CARDS PROTAGONISTAS)
+       ========================================================================== */
+    .ct-featured-duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .ct-finance-super-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--bbva-midnight) 0%, var(--bbva-electric) 100%);
+      color: var(--bbva-sand);
+      border-radius: 16px;
+      padding: 32px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      text-decoration: none;
+      border: 2px solid var(--bbva-serene);
+      box-shadow: 0 0 24px rgba(133, 200, 255, 0.4), 0 16px 36px rgba(7, 14, 70, 0.32);
+      overflow: hidden;
+      animation: ct-super-card-glow 3s infinite alternate ease-in-out;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      z-index: 1;
+    }
+
+    .ct-finance-gem-card {
+      background: linear-gradient(135deg, #070E46 0%, #001391 52%, #0c4a6e 100%);
+      border-color: var(--bbva-accent-aqua);
+    }
+
+    .ct-finance-super-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(247, 248, 248, 0.25),
+        rgba(140, 232, 234, 0.4),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: ct-card-shine-sweep 3.8s infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes ct-card-shine-sweep {
+      0%, 60% { left: -140%; }
+      90%, 100% { left: 160%; }
+    }
+
+    @keyframes ct-super-card-glow {
+      0% {
+        box-shadow: 0 0 16px rgba(133, 200, 255, 0.38), 0 14px 30px rgba(7, 14, 70, 0.28);
+        border-color: var(--bbva-serene);
+      }
+      100% {
+        box-shadow: 0 0 34px rgba(140, 232, 234, 0.82), 0 20px 44px rgba(0, 19, 145, 0.5);
+        border-color: var(--bbva-accent-yellow);
+      }
+    }
+
+    .ct-finance-super-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: var(--bbva-accent-yellow);
+      box-shadow: 0 0 42px rgba(255, 231, 97, 0.88), 0 22px 48px rgba(7, 14, 70, 0.52);
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info {
+      z-index: 3;
+    }
+
+    .ct-finance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bbva-accent-yellow);
+      color: var(--bbva-midnight);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .ct-finance-badge.ct-badge-aqua {
+      background: linear-gradient(90deg, var(--bbva-accent-aqua) 0%, var(--bbva-accent-yellow) 100%);
+    }
+
+    .ct-super-info h3 {
+      font-family: Georgia, serif;
+      font-size: 1.62rem;
+      line-height: 1.08;
+      margin: 0 0 8px;
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--bbva-serene);
+      line-height: 1.5;
+    }
+
+    .ct-finance-super-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      flex-shrink: 0;
+      z-index: 3;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+      animation: ct-float-icon 3.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+    }
+
+    .ct-diamond-glow-img {
+      filter: drop-shadow(0 0 18px rgba(140, 232, 234, 0.85)) drop-shadow(0 0 30px rgba(255, 231, 97, 0.45)) !important;
+    }
+
+    @keyframes ct-float-icon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .ct-finance-super-card:hover img {
+      transform: scale(1.11) rotate(-4deg);
+    }
+
+    /* ==========================================================================
+       BLOQUE 3: MANTENIMIENTO / POST VENTA INTERACTIVO (CERO TEXTO DUPLICADO)
+       ========================================================================== */
+    .ct-postventa-card {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 28px rgba(7, 14, 70, 0.05);
+    }
+
+    .ct-device-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--bbva-gray-200);
+    }
+
+    .ct-device-tabs {
+      display: inline-flex;
+      background: var(--bbva-white);
+      padding: 5px;
+      border-radius: 50px;
+      border: 1px solid var(--bbva-gray-200);
+      gap: 6px;
+    }
+
+    .ct-device-btn {
+      border: 0;
+      background: transparent;
+      color: var(--bbva-midnight);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.22s ease;
+    }
+
+    .ct-device-btn.active {
+      background: var(--bbva-electric);
+      color: var(--bbva-white);
+      box-shadow: 0 4px 12px rgba(0, 19, 145, 0.22);
+    }
+
+    .ct-portals-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ct-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-serene);
+      color: var(--bbva-electric);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ct-portal-link:hover {
+      background: var(--bbva-electric);
+      border-color: var(--bbva-electric);
+      color: var(--bbva-white);
+    }
+
+    /* Grid de 2 fases: Paso 1 (Alta Password común) + Paso 2 (Dinámico según Token) */
+    .ct-steps-two-col {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+    }
+
+    .ct-step-panel {
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-gray-100);
+      border-top: 4px solid var(--bbva-electric);
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 4px 14px rgba(7, 14, 70, 0.03);
+    }
+
+    .ct-step-panel.panel-dynamic {
+      border-top-color: var(--ct-teal-box);
+    }
+
+    .ct-step-kicker {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(0, 19, 145, 0.08);
+      color: var(--bbva-electric);
+      margin-bottom: 8px;
+    }
+
+    .ct-step-panel.panel-dynamic .ct-step-kicker {
+      background: rgba(0, 122, 135, 0.12);
+      color: var(--ct-teal-box);
+    }
+
+    .ct-step-panel h4 {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--bbva-midnight);
+      margin: 0 0 12px;
+    }
+
+    .ct-clean-ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ct-clean-ol li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--bbva-midnight);
+      line-height: 1.45;
+    }
+
+    .ct-ol-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      color: var(--bbva-electric);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ct-clean-ol code {
+      background: #EEF4FF;
+      color: var(--bbva-electric);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .ct-token-pane {
+      display: none;
+    }
+
+    .ct-token-pane.active {
+      display: block;
+    }
+
+    /* Alerta elegante de vigencia 24 horas (reemplaza la barra azul oscura con texto negro) */
+    .ct-validity-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--bbva-midnight) 0%, var(--bbva-electric) 100%);
+      color: var(--bbva-sand);
+      border: 1px solid var(--bbva-serene);
+      border-left: 5px solid var(--bbva-accent-yellow);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.89rem;
+    }
+
+    .ct-validity-banner i {
+      color: var(--bbva-accent-yellow);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ct-validity-banner strong {
+      color: var(--bbva-accent-yellow);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL Y RESPONSIVE DESIGN
+       ========================================================================== */
+    .ct-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .ct-reveal.ct-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .ct-split-right-video,
+      .ct-split-left-video,
+      .ct-featured-duo-grid,
+      .ct-steps-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ct-finance-super-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .ct-device-tabs {
+        width: 100%;
+        flex-direction: column;
+        border-radius: 14px;
+      }
+      .ct-postventa-card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ct-master-wrap">
+
+  <!-- ================= HERO BANNER ================= -->
+  <header class="ct-hero-banner">
+    <h1 class="ct-hero-title ct-serif-large">Plan Piso</h1>
+  </header>
+
+  <!-- ================= BARRA SUPERIOR DE NAVEGACIÓN ================= -->
+  <nav class="ct-top-pillbar">
+    <div class="ct-container ct-top-pillbar-inner">
+      <a href="#que-es-plan-piso" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-car"></i> ¿Qué es Plan Piso?
+      </a>
+      <a href="#requisitos-alta" class="ct-btn ct-btn-glow-special">
+        <i class="fa-solid fa-file-circle-plus"></i> Alta y Tokens
+      </a>
+      <a href="#mantenimiento-postventa" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-key"></i> Mantenimiento / Post Venta
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       BLOQUE 1: ¿QUÉ ES PLAN PISO? + PRESENTACIÓN 1.PDF + VIDEO TRANSPARENTE
+       ========================================================================== -->
+  <section class="ct-section-white" id="que-es-plan-piso">
+    <div class="ct-container">
+      <div class="ct-split-right-video ct-reveal">
+
+        <!-- Izquierda: Definición + Presentación 1.pdf + Botón compacto Micrositio -->
+        <div>
+          <span class="ct-kicker-tag"><i class="fa-solid fa-car-side"></i> Consumer Finance</span>
+          <h2 class="ct-block-title ct-serif">¿Qué es Plan Piso?</h2>
+          <p class="ct-block-desc">
+            Es un <span class="ct-hl-cyan">esquema de financiamiento</span> para la adquisición de <span class="ct-hl-blue">automóviles y camiones</span> (nuevos y usados sin rodar) para su exhibición y venta por distribuidores automotrices.
+          </p>
+
+          <div class="ct-doc-viewer-card">
+            <div class="ct-doc-frame-wrap">
+              <iframe src="1.pdf#view=FitH" title="Consumer Finance - Plan Piso" loading="lazy"></iframe>
+            </div>
+            <div class="ct-doc-viewer-footer">
+              <span><i class="fa-regular fa-file-pdf"></i> Consumer Finance — Plan Piso</span>
+              <a href="1.pdf" target="_blank" rel="noopener" class="ct-doc-fullscreen-link">
+                Pantalla completa <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Reemplaza href con la URL exacta del Micrositio IntraNet de Plan Piso -->
+          <a href="https://bbva-academia-beyg.appspot.com/" target="_blank" rel="noopener" class="ct-btn ct-btn-royal ct-btn-periodic">
+            Micrositio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <!-- Derecha: Video transparente (usa piso1.mp4 o monedas.mp4 automáticamente) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="piso1.mp4" type="video/mp4">
+            <source src="monedas.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 2: ¿QUÉ SE NECESITA PARA EL ALTA? (SUPER-CARDS CON BRILLO Y MOVIMIENTO)
+       ========================================================================== -->
+  <section class="ct-section-sand" id="requisitos-alta">
+    <div class="ct-container ct-reveal">
+      <div class="ct-clean-header">
+        <h2 class="ct-serif">¿Qué se necesita para el Alta?</h2>
+        <p class="ct-lead-paragraph">Formatos oficiales para instrumentar la línea de crédito interna y habilitar accesos a la plataforma.</p>
+      </div>
+
+      <div class="ct-featured-duo-grid">
+        <!-- Formato 1: Alta Convenio (reemplaza href="#" con el enlace o PDF del formato) -->
+        <a href="#" target="_blank" rel="noopener" class="ct-finance-super-card">
+          <div class="ct-super-info">
+            <span class="ct-finance-badge"><i class="fa-solid fa-file-signature"></i> Formalización</span>
+            <h3>Formato Alta Convenio</h3>
+            <p>Formato oficial para el alta de línea de crédito interno en Plan Piso.</p>
+          </div>
+          <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/official-document-glass.png" alt="Formato Alta Convenio">
+        </a>
+
+        <!-- Formato 2: Solicitud de Tokens (reemplaza href="#" con el enlace o PDF del formato) -->
+        <a href="#" target="_blank" rel="noopener" class="ct-finance-super-card ct-finance-gem-card">
+          <div class="ct-super-info">
+            <span class="ct-finance-badge ct-badge-aqua"><i class="fa-solid fa-shield-halved"></i> Seguridad y Accesos</span>
+            <h3>Solicitud de Tokens</h3>
+            <p>Formato para solicitar accesos y dispositivos de seguridad para la plataforma Plan Piso.</p>
+          </div>
+          <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/virtual-card-glass.png" alt="Solicitud de Tokens" class="ct-diamond-glow-img">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 3: MANTENIMIENTO / POST VENTA + 2DO VIDEO TRANSPARENTE
+       (Selector Token Físico vs Softoken Móvil para evitar listas repetidas)
+       ========================================================================== -->
+  <section class="ct-section-white" id="mantenimiento-postventa">
+    <div class="ct-container">
+      <div class="ct-split-left-video ct-reveal">
+
+        <!-- Izquierda: Segundo video transparente (usa piso2.mp4 o monedas2.mp4 automáticamente) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="piso2.mp4" type="video/mp4">
+            <source src="monedas2.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <!-- Derecha: Guía interactiva de Reactivación Extranet y Tokens -->
+        <div>
+          <h2 class="ct-block-title ct-serif">Mantenimiento / Post Venta</h2>
+          <p class="ct-block-desc" style="margin-bottom: 18px;">
+            Selecciona el tipo de dispositivo del cliente para consultar los pasos de reactivación de usuario en Extranet Plan Piso.
+          </p>
+
+          <div class="ct-postventa-card">
+            <div class="ct-device-switcher">
+              <div class="ct-device-tabs" role="tablist">
+                <button type="button" class="ct-device-btn active" data-token="paneFisico">
+                  <i class="fa-solid fa-key"></i> Token Físico
+                </button>
+                <button type="button" class="ct-device-btn" data-token="paneSoftoken">
+                  <i class="fa-solid fa-mobile-screen-button"></i> Softoken Móvil
+                </button>
+              </div>
+
+              <div class="ct-portals-quick">
+                <a href="https://www.bbvaextranet.mx" target="_blank" rel="noopener" class="ct-portal-link">
+                  bbvaextranet.mx <i class="fa-solid fa-up-right-from-square"></i>
+                </a>
+                <a href="https://www.bbvaplanpiso.mx" target="_blank" rel="noopener" class="ct-portal-link">
+                  bbvaplanpiso.mx <i class="fa-solid fa-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="ct-steps-two-col">
+              <!-- Fase 1 (Común a ambos esquemas, mostrada una sola vez con claridad) -->
+              <div class="ct-step-panel">
+                <span class="ct-step-kicker">Fase 1 • Extranet</span>
+                <h4>Alta Password</h4>
+                <ol class="ct-clean-ol">
+                  <li><span class="ct-ol-num">1</span><span>Ingresar a <strong>www.bbvaextranet.mx</strong></span></li>
+                  <li><span class="ct-ol-num">2</span><span>Capturar <code>EXT</code> y Usuario.</span></li>
+                  <li><span class="ct-ol-num">3</span><span>Capturar Clave de Reactivación <em>(enviada vía mail)</em>.</span></li>
+                  <li><span class="ct-ol-num">4</span><span>Cambiar contraseña <em>(el cliente la define)</em>.</span></li>
+                  <li><span class="ct-ol-num">5</span><span>Salir de la página.</span></li>
+                </ol>
+              </div>
+
+              <!-- Fase 2A: Alta Token (Dispositivo Físico) -->
+              <div class="ct-step-panel panel-dynamic ct-token-pane active" id="paneFisico">
+                <span class="ct-step-kicker">Fase 2 • Dispositivo Físico</span>
+                <h4>Alta Token Físico</h4>
+                <ol class="ct-clean-ol">
+                  <li><span class="ct-ol-num">1</span><span>Presionar Play y candado <em>(encendido normal)</em> e ingresar <code>12345</code>.</span></li>
+                  <li><span class="ct-ol-num">2</span><span>Al aparecer <code>new pin</code>, determinar PIN y confirmar PIN.</span></li>
+                  <li><span class="ct-ol-num">3</span><span>Aparecerá <code>Apply 1</code>.</span></li>
+                  <li><span class="ct-ol-num">4</span><span>Ingresar a <strong>www.bbvaplanpiso.mx</strong>.</span></li>
+                  <li><span class="ct-ol-num">5</span><span>Validar funcionamiento ingresando a Plan Piso y operar.</span></li>
+                </ol>
+              </div>
+
+              <!-- Fase 2B: Alta Softoken (Dispositivo Móvil) -->
+              <div class="ct-step-panel panel-dynamic ct-token-pane" id="paneSoftoken">
+                <span class="ct-step-kicker">Fase 2 • Dispositivo en Móvil</span>
+                <h4>Alta Softoken</h4>
+                <ol class="ct-clean-ol">
+                  <li><span class="ct-ol-num">1</span><span>Descargar e ingresar a la app <strong>Access Key Extranet</strong>.</span></li>
+                  <li><span class="ct-ol-num">2</span><span>Capturar Número de Serie (<code>RX</code>) y Clave de Activación <em>(vía mail)</em>.</span></li>
+                  <li><span class="ct-ol-num">3</span><span>Salir de la app.</span></li>
+                  <li><span class="ct-ol-num">4</span><span>Ingresar a <strong>www.bbvaplanpiso.mx</strong>.</span></li>
+                  <li><span class="ct-ol-num">5</span><span>Validar funcionamiento del Softoken en Plan Piso y operar.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Nota destacada de vigencia 24 horas -->
+            <div class="ct-validity-banner">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span><strong>NOTA IMPORTANTE:</strong> Todas las claves tienen vigencia de <strong>24 horas</strong> y son de <strong>uso único</strong>.</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function() {
+    /* 1. Animación Scroll Reveal idéntica a index.html */
+    const reveals = document.querySelectorAll('.ct-reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ct-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('ct-visible'));
+    }
+
+    /* 2. Selector limpio entre Token Físico y Softoken Móvil */
+    const deviceBtns = document.querySelectorAll('.ct-device-btn');
+    const tokenPanes = document.querySelectorAll('.ct-token-pane');
+
+    deviceBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-token');
+        deviceBtns.forEach(b => b.classList.remove('active'));
+        tokenPanes.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetPane = document.getElementById(targetId);
+        if (targetPane) targetPane.classList.add('active');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
